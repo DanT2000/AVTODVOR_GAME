@@ -19,6 +19,10 @@
 | `PREMIUM_TEST_SAVE_CODE` | Если в Cloudflare задан список тестовых VIP-аккаунтов, перенеси его тоже |
 | `LEGACY_RESOLVE_URL` | HTTPS-адрес старого Worker. Нужен при импорте старой базы |
 | `MIGRATION_RESOLVE_SECRET` | Отдельный случайный секрет, одинаковый в старом Worker и Coolify. Нужен при импорте |
+| `TELEGRAM_POLLING` | `1`, если Telegram не может достучаться до сервера (в `getWebhookInfo` ошибка `Connection timed out`). Сервер сам забирает обновления бота через `getUpdates` и при запуске снимает вебхук. `TELEGRAM_WEBHOOK_SECRET` всё равно нужен |
+| `NODE_USE_ENV_PROXY`, `HTTP_PROXY`, `NO_PROXY` | Если с сервера `api.telegram.org` открывается только через прокси: `1`, адрес HTTP-прокси вида `http://host:port`, `localhost,127.0.0.1`. Без `NO_PROXY` проверка здоровья контейнера пойдёт через прокси и не пройдёт |
+
+С `TELEGRAM_POLLING=1` не запускай `tools/set-telegram.ps1`: он снова поставит вебхук, и сервер перестанет получать обновления до следующего перезапуска. Кнопку меню в этом режиме настрой в BotFather.
 
 ## 2. Снять данные с Cloudflare
 
